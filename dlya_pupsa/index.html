@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МОЕМУ ПУПСИКУ ПОСВЯЩАЕТСЯ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    @font-face{
+      font-family:"Special Elite Local";
+      src:url("fonts/SpecialElite.ttf") format("truetype");
+      font-weight:normal;
+      font-style:normal;
+      font-display:swap;
+    }
+
+    :root{
+      --bg:#0a0d0b;
+      --panel:rgba(17,22,19,.55);
+      --green:#ff7a8f;
+      --text:#f4f7f4;
+      --shadow:0 0 0 1px rgba(255,122,143,.18), 0 0 32px rgba(255,122,143,.10), inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Special Elite Local","Courier New",monospace;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255,186,153,.22), transparent 26%),
+        radial-gradient(circle at 82% 18%, rgba(255,123,158,.18), transparent 24%),
+        radial-gradient(circle at 50% 88%, rgba(104,191,218,.16), transparent 28%),
+        linear-gradient(180deg,#1a1722 0%, #201a2f 22%, #2d203c 42%, #2a3950 68%, #13283b 100%);
+      overflow:hidden;
+    }
+    .bg-collage{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;filter:saturate(.9)}
+    .bg-collage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(7,9,8,.42), rgba(7,9,8,.72)),radial-gradient(circle at center, transparent 0 26%, rgba(0,0,0,.22) 65%, rgba(0,0,0,.52) 100%);backdrop-filter:blur(1px)}
+    .collage-item{position:absolute;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 8px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,148,168,.10);opacity:.22;transform-origin:center;animation:drift var(--dur) ease-in-out infinite alternate}
+    .collage-item img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.02) brightness(.92)}
+    @keyframes drift{from{transform:translate3d(0,0,0) rotate(var(--rot))}to{transform:translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--rot) + 1.5deg))}}
+    .noise,.grid{position:fixed;inset:0;z-index:1;pointer-events:none}
+    .grid{background-image:linear-gradient(rgba(73,255,92,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(73,255,92,.035) 1px, transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at center, black 40%, transparent 90%);opacity:.6}
+    .noise{opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+    .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .shell{width:min(1240px,100%);min-height:min(760px,calc(100vh - 64px));display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:center}
+    .left{position:relative;padding-top:30px}
+    .plumbob{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:38px;height:38px;background:linear-gradient(180deg,#8bff90 0%, #34f355 60%, #0a9f1f 100%);clip-path:polygon(50% 0%, 100% 42%, 50% 100%, 0% 42%);filter:drop-shadow(0 0 12px rgba(255,110,130,.34));animation:bob 2.2s ease-in-out infinite}
+    .plumbob::after{content:"";position:absolute;inset:5px;background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.03));clip-path:polygon(50% 0%, 100% 42%, 50% 100%, 0% 42%);opacity:.55}
+    @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+    .video-card{position:relative;border-radius:28px;border:2px solid var(--green);box-shadow:0 0 0 3px rgba(255,122,143,.10),0 0 40px rgba(73,255,92,.14);overflow:hidden;background:rgba(7,11,8,.35);aspect-ratio:9/16;width:100%;max-width:380px;margin:0 auto}
+    .video-card video,.video-card img{width:100%;height:100%;object-fit:cover;display:block;background:#111}
+    .file-label{text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,202,192,.54);margin-top:12px}
+    .right{display:flex;flex-direction:column;gap:24px;max-width:620px;width:100%}
+    .eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,230,225,.24);margin-bottom:6px}
+    h1{margin:0;font-size:clamp(38px,5vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em}
+    .subtitle{margin-top:8px;color:var(--green);font-weight:700;letter-spacing:.04em}
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:28px;padding:26px 26px 24px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .panel-title{color:#e5d3d0;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:18px}
+    .stat{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;margin-bottom:14px}.stat:last-child{margin-bottom:0}.stat-name{color:#fff4f3;font-weight:500}
+    .bar{height:14px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+    .bar-fill{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg, rgba(168,255,161,.96), rgba(73,255,92,1));box-shadow:0 0 18px rgba(255,122,143,.42);transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+
+    .typewriter{
+      position:relative;
+      display:inline-block;
+      white-space:pre-wrap;
+      min-height:6.4em;
+    }
+    .typewriter::after{
+      content:"";
+      display:inline-block;
+      width:0.09em;
+      height:1.05em;
+      margin-left:0.18em;
+      vertical-align:-0.1em;
+      background:linear-gradient(180deg,#ffd29f 0%, #ff96b0 55%, #ff6d95 100%);
+      box-shadow:0 0 10px rgba(255,122,143,.35);
+      animation:caretBlink 1s steps(1,end) infinite;
+    }
+    @keyframes caretBlink{
+      0%, 48%{ opacity:1; }
+      50%, 100%{ opacity:0; }
+    }
+
+    @keyframes gradientFlow{
+      0%{ background-position:0% 50%; }
+      100%{ background-position:220% 50%; }
+    }
+
+    .message{line-height:1.55;font-size:clamp(18px,2vw,28px);font-weight:700;text-wrap:balance}.accent{color:var(--green);text-shadow:0 0 12px rgba(255,152,172,.24)}
+    .cta{align-self:flex-start;min-width:320px;padding:18px 30px;border-radius:999px;border:2px solid var(--green);background:rgba(34,22,34,.58);color:var(--green);font-size:22px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 0 0 4px rgba(255,122,143,.08),0 0 30px rgba(255,122,143,.12),inset 0 0 18px rgba(255,122,143,.08);transition:transform .2s ease, box-shadow .2s ease, background .2s ease}
+    .cta:hover{transform:translateY(-2px);background:rgba(37,26,39,.76);box-shadow:0 0 0 4px rgba(255,122,143,.10),0 0 40px rgba(255,122,143,.18),inset 0 0 24px rgba(255,122,143,.10)}
+    .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.56);z-index:20;opacity:0;pointer-events:none;transition:opacity .24s ease;padding:24px}
+    .modal.show{opacity:1;pointer-events:auto}
+    .modal-card{width:min(560px,100%);background:rgba(24,18,28,.92);border:1px solid rgba(255,122,143,.24);border-radius:28px;padding:28px;box-shadow:0 20px 80px rgba(0,0,0,.48),0 0 40px rgba(73,255,92,.14);backdrop-filter:blur(16px)}
+    .modal-card h2{margin:0 0 12px;font-size:30px}.modal-card p{margin:0;color:#dce7dc;line-height:1.65;font-size:18px}.modal-close{margin-top:20px;padding:12px 18px;border-radius:14px;border:1px solid rgba(255,122,143,.35);background:rgba(255,122,143,.10);color:var(--green);font-weight:700;cursor:pointer}
+    
+    .game{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.75);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:30;
+      opacity:1;
+      transition:opacity .2s ease;
+    }
+    .hidden{
+      display:none;
+    }
+    .game-box{
+      width:min(420px, calc(100vw - 32px));
+      height:520px;
+      background:rgba(24,18,28,.95);
+      border-radius:20px;
+      position:relative;
+      overflow:hidden;
+      border:2px solid var(--green);
+      box-shadow:0 20px 80px rgba(0,0,0,.48),0 0 40px rgba(255,122,143,.14);
+    }
+    .game-title{
+      text-align:center;
+      padding:14px 12px 10px;
+      font-size:18px;
+      color:#fff4f3;
+      letter-spacing:.03em;
+    }
+    .game-score{
+      position:absolute;
+      top:14px;
+      right:16px;
+      font-size:16px;
+      color:var(--green);
+      z-index:2;
+    }
+    #gameArea{
+      position:relative;
+      width:100%;
+      height:calc(100% - 52px);
+      overflow:hidden;
+    }
+    .heart-drop{
+      position:absolute;
+      top:-40px;
+      font-size:28px;
+      line-height:1;
+      cursor:pointer;
+      user-select:none;
+      animation:fall 3s linear forwards;
+      filter:drop-shadow(0 0 8px rgba(255,122,143,.25));
+      will-change:transform;
+    }
+    @keyframes fall{
+      from{ transform:translateY(-40px) rotate(0deg); }
+      to{ transform:translateY(560px) rotate(16deg); }
+    }
+
+    @media (max-width:980px){body{overflow:auto}.wrap{padding:24px 18px 40px}.shell{grid-template-columns:1fr;min-height:auto;gap:26px}.right{max-width:none}.cta{min-width:100%}.stat{grid-template-columns:110px 1fr;gap:12px}}
+  </style>
+</head>
+<body>
+  <div class="bg-collage" id="bg-collage"></div>
+  <div class="sunset-glow"></div>
+  <div class="grid"></div>
+  <div class="noise"></div>
+  <div class="wrap">
+    <main class="shell">
+      <section class="left">
+        <div class="heart"></div>
+        <div class="video-card">
+          <video id="main-video" autoplay muted loop playsinline poster="">
+            <source src="assets/video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="file-label">my_love.gif</div>
+      </section>
+      <section class="right">
+        <div>
+          <div class="eyebrow">ты шо палишь малой</div>
+          <h1>С 888 МАРТА!</h1>
+          <div class="subtitle">безумно люблю тебя, моя сильная и независимая</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">желаю тебееее:</div>
+          <div class="stat"><div class="stat-name">пупсость</div><div class="bar"><div class="bar-fill" data-value="92"></div></div></div>
+          <div class="stat"><div class="stat-name">любимость</div><div class="bar"><div class="bar-fill" data-value="88"></div></div></div>
+          <div class="stat"><div class="stat-name">пикмульность</div><div class="bar"><div class="bar-fill" data-value="100"></div></div></div>
+          <div class="stat"><div class="stat-name">денежность</div><div class="bar"><div class="bar-fill" data-value="95"></div></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">message.txt</div>
+          <div class="message">
+            <span class="typewriter" id="typewriter-text"></span>
+          </div>
+        </div>
+        <button class="cta" id="open-modal">принять поздравление</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="miniGame" class="game hidden">
+    <div class="game-box">
+      <div class="game-title">поймай 10 сердечек ❤️</div>
+      <div class="game-score" id="gameScore">0 / 10</div>
+      <div id="gameArea"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal"><div class="modal-card"><h2>🥺❤️</h2><p>ты весь мой мир, будь всегда такой же веселой и искренно яркой, люблю тебя (сори пупсик я броук, жди дропчик до конца весны🤫🤫🤫)</p><button class="modal-close" id="close-modal">пашол нахуй</button></div></div>
+  <script src="collage-config.js"></script>
+  <script>
+    const fills = document.querySelectorAll('.bar-fill');
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        fills.forEach((el, i) => {
+          setTimeout(() => {
+            el.style.width = (el.dataset.value || 0) + '%';
+          }, i * 150);
+        });
+      }, 350);
+
+      setTimeout(() => {
+        typeMessage(messageSource, 42, 220);
+      }, 550);
+    });
+    const modal = document.getElementById('modal');
+    document.getElementById('open-modal').addEventListener('click', startGame);
+    document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show'); });
+    const collageRoot = document.getElementById('bg-collage');
+    const images = Array.isArray(window.COLLAGE_IMAGES) ? window.COLLAGE_IMAGES.filter(Boolean) : [];
+    function createCollageItem(src, i, total){
+      const item = document.createElement('div');
+      item.className = 'collage-item';
+      const cols = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(total))));
+      const rows = Math.ceil(total / cols);
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cellW = 100 / cols;
+      const cellH = 100 / rows;
+      const w = Math.max(16, Math.min(28, 25 - total * 0.4 + (i % 3) * 2));
+      const h = w * (1.15 + ((i % 4) * 0.08));
+      const left = col * cellW + (cellW - w) / 2 + ((i % 2 === 0) ? -2.5 : 2.5);
+      const top = row * cellH + (cellH - h) / 2 + (((i + 1) % 2 === 0) ? -3 : 3);
+      item.style.left = left + '%';
+      item.style.top = top + '%';
+      item.style.width = w + '%';
+      item.style.height = h + '%';
+      item.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + (i % 5))) + 'deg');
+      item.style.setProperty('--dx', ((i % 3) - 1) * (6 + (i % 4)) + 'px');
+      item.style.setProperty('--dy', ((i % 2 ? 1 : -1) * (10 + (i % 5))) + 'px');
+      item.style.setProperty('--dur', (9 + (i % 6)) + 's');
+      const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy';
+      item.appendChild(img); return item;
+    }
+
+    const messageSource = [
+      "школа, вальс, последний год",
+      "ЕГЭ, corona, ночной двор,",
+      "любовь до гроба, помидор...",
+      "",
+      "с 888 марта, любимая"
+    ];
+
+    const typewriterEl = document.getElementById('typewriter-text');
+
+    function escapeHtml(str){
+      return str
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function formatLine(line){
+      const safe = escapeHtml(line);
+      return safe.replace('где ты есть.', 'где ты <span class="accent">есть</span>.');
+    }
+
+    function typeMessage(lines, speed = 42, linePause = 220){
+      if(!typewriterEl) return;
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      const printed = [];
+
+      function drawCurrentLine(current){
+        const content = [...printed];
+        if(current !== null){
+          content.push(current);
+        }
+        typewriterEl.innerHTML = content.map(formatLine).join('<br>');
+      }
+
+      function step(){
+        if(lineIndex >= lines.length){
+          drawCurrentLine(null);
+          return;
+        }
+
+        const currentLine = lines[lineIndex];
+
+        if(charIndex <= currentLine.length){
+          drawCurrentLine(currentLine.slice(0, charIndex));
+          charIndex += 1;
+          setTimeout(step, speed);
+          return;
+        }
+
+        printed.push(currentLine);
+        lineIndex += 1;
+        charIndex = 0;
+        setTimeout(step, linePause);
+      }
+
+      typewriterEl.innerHTML = '';
+      step();
+    }
+
+
+    const game = document.getElementById('miniGame');
+    const area = document.getElementById('gameArea');
+    const gameScore = document.getElementById('gameScore');
+    let score = 0;
+    let spawnTimer = null;
+    let gameActive = false;
+
+    function clearGameArea(){
+      area.querySelectorAll('.heart-drop').forEach(el => el.remove());
+    }
+
+    function updateScore(){
+      gameScore.textContent = `${score} / 10`;
+    }
+
+    function finishGame(){
+      gameActive = false;
+      if(spawnTimer){
+        clearTimeout(spawnTimer);
+        spawnTimer = null;
+      }
+      clearGameArea();
+      game.classList.add('hidden');
+      modal.classList.add('show');
+    }
+
+    function spawnHeart(){
+      if(!gameActive) return;
+
+      const heart = document.createElement('div');
+      heart.className = 'heart-drop';
+      heart.textContent = '❤️';
+
+      const maxLeft = Math.max(20, area.clientWidth - 48);
+      heart.style.left = Math.random() * maxLeft + 'px';
+
+      heart.addEventListener('click', () => {
+        if(!gameActive) return;
+        heart.remove();
+        score += 1;
+        updateScore();
+
+        if(score >= 10){
+          finishGame();
+        }
+      });
+
+      area.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+
+      spawnTimer = setTimeout(spawnHeart, 600);
+    }
+
+    function startGame(){
+      if(gameActive) return;
+      modal.classList.remove('show');
+      score = 0;
+      updateScore();
+      clearGameArea();
+      game.classList.remove('hidden');
+      gameActive = true;
+      spawnHeart();
+    }
+
+
+    if(images.length){ images.forEach((src, i) => collageRoot.appendChild(createCollageItem(src, i, images.length))); }
+  </script>
+</body>
+</html>
